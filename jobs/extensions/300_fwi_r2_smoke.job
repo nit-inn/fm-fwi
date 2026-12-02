@@ -1,0 +1,14 @@
+# EST_HOURS=0.7
+# Round-2 novelties: 1-D check (diag_round2) + few-iteration smoke of every new option on Marmousi.
+cd ~/fmfwi && export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=~/envs/fwi/bin/python
+mkdir -p runs/logs runs/_smoke_r2
+rc=0
+$PY -m fmfwi.diag_round2 > runs/logs/diag_round2.log 2>&1 || rc=1
+S="--model marmousi --stage1_iters 3 --stage2_iters 4"
+$PY -m fmfwi.invert $S --loss seislm --freq_cont --out runs/_smoke_r2/n1 > runs/logs/smoke_r2_n1.log 2>&1 || rc=1
+$PY -m fmfwi.invert $S --loss l2 --freq_cont --out runs/_smoke_r2/n1l2 > runs/logs/smoke_r2_n1l2.log 2>&1 || rc=1
+$PY -m fmfwi.invert $S --loss seislm --layers 4,5,6 --out runs/_smoke_r2/n2 > runs/logs/smoke_r2_n2.log 2>&1 || rc=1
+$PY -m fmfwi.invert $S --loss seislm --s2_hybrid_ramp 2 --out runs/_smoke_r2/n4 > runs/logs/smoke_r2_n4.log 2>&1 || rc=1
+$PY -m fmfwi.invert --model marmousi --stage1_iters 10 --stage2_iters 4 --loss seislm --adaptive --s1_min 2 --s1_max 14 --plateau_tol 0.9 --out runs/_smoke_r2/n5 > runs/logs/smoke_r2_n5.log 2>&1 || rc=1
+exit $rc

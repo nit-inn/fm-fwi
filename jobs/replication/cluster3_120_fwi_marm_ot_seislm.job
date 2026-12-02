@@ -1,0 +1,12 @@
+# EST_HOURS=4
+cd ~/fmfwi && export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=~/envs/fwi/bin/python
+mkdir -p runs/logs
+rc=0
+$PY -m fmfwi.invert --model marmousi --loss seislm --channels replicate --out runs/marm_seislm > runs/logs/marm_seislm.log 2>&1 &
+p_marm_seislm=$!
+$PY -m fmfwi.invert --model overthrust --loss seislm --channels replicate --out runs/ot_seislm > runs/logs/ot_seislm.log 2>&1 &
+p_ot_seislm=$!
+wait $p_marm_seislm || rc=1
+wait $p_ot_seislm || rc=1
+exit $rc

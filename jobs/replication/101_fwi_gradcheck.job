@@ -1,0 +1,3 @@
+# EST_HOURS=0.3
+cd ~/fmfwi && export OMP_NUM_THREADS=8 PYTHONUNBUFFERED=1
+~/envs/fwi/bin/python -m fmfwi.gradcheck || exit 1

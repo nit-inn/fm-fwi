@@ -1,0 +1,13 @@
+# EST_HOURS=3.5
+# Round-2 novelties (2026-11-09), resumable (state.json); 2 inversions in parallel
+cd ~/fmfwi && export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=~/envs/fwi/bin/python
+mkdir -p runs/logs
+rc=0
+$PY -m fmfwi.invert --model marmousi --loss seislm --freq_cont --layers 4,5,6 --s2_hybrid_ramp 50 --out runs/marm_r2_n124 > runs/logs/marm_r2_n124.log 2>&1 &
+p1=$!
+$PY -m fmfwi.invert --model overthrust --loss seislm --freq_cont --layers 4,5,6 --s2_hybrid_ramp 50 --out runs/ot_r2_n124 > runs/logs/ot_r2_n124.log 2>&1 &
+p2=$!
+wait $p1 || rc=1
+wait $p2 || rc=1
+exit $rc

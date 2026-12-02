@@ -1,0 +1,17 @@
+torch>=2.6
+deepwave==0.1.0
+numpy
+scipy
+matplotlib
+safetensors
+einops
+ml_collections
+huggingface_hub
+
+# only for reporting/ and notebooks/
+python-pptx
+reportlab
+pypdfium2
+pillow
+nbformat
+nbclient

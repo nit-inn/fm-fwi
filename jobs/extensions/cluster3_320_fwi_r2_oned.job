@@ -1,0 +1,7 @@
+# EST_HOURS=1.5
+# Round-2 1-D inversion experiment (fmfwi/oned_r2.py): quick self-test first, then the full run.
+cd ~/fmfwi && export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=~/envs/fwi/bin/python
+mkdir -p runs/logs runs/diagnostics
+$PY -m fmfwi.oned_r2 --quick --out runs/diagnostics/oned_r2_quick.json > runs/logs/oned_r2_quick.log 2>&1 || exit 1
+$PY -m fmfwi.oned_r2 > runs/logs/oned_r2.log 2>&1

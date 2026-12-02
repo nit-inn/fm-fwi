@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# large or local-only
+data/raw/
+data/seislm_base/
+runs/
+runs_*/
+outputs/
+*.log
+.DS_Store
+Thumbs.db

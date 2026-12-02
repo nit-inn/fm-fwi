@@ -1,0 +1,16 @@
+README_Modification:
+
+If you modify these data in any way, document your modification here,
+and if you pass these data on, include this notice with these data.
+
+Original BP distribution Frederic Billette,
+BP DWX Houston Mon Jul 18 16:08:15 CST 2005.
+
+Joe Dellinger, BP Advanced Seismic Imaging Development Group
+Added density model to distribution, February 2008.
+
+BTP project (FM-FWI reproduction), November 2026:
+Used vel_z6.25m_x12.5m_exact.segy cropped to x = 0-22 km, z = 0-8 km and resampled
+(bilinear) to a 37.5 m grid; water layer from vel_z6.25m_x12.5m_wbindex.segy set to
+its median velocity. Smoothed / constant / 1-D gradient starting models derived from it.
+Script: fmfwi/prepare_bp2004.py. Original files are unchanged.

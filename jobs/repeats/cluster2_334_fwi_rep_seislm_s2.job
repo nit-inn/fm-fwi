@@ -1,0 +1,13 @@
+# EST_HOURS=3.5
+# Repeats (2026-11-09): seislm from perturbed start model seed 2 (3 % RMS, 500 m); resumable; 2 inversions in parallel
+cd ~/fmfwi && export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=~/envs/fwi/bin/python
+mkdir -p runs/logs
+rc=0
+$PY -m fmfwi.invert --model marmousi --loss seislm --init_seed 2 --out runs/marm_rep_seislm_s2 > runs/logs/marm_rep_seislm_s2.log 2>&1 &
+p1=$!
+$PY -m fmfwi.invert --model overthrust --loss seislm --init_seed 2 --out runs/ot_rep_seislm_s2 > runs/logs/ot_rep_seislm_s2.log 2>&1 &
+p2=$!
+wait $p1 || rc=1
+wait $p2 || rc=1
+exit $rc

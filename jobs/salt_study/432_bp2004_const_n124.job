@@ -1,0 +1,10 @@
+# EST_HOURS=2.0
+# Salt-model study (2026-11-17, after Zhao et al. 2022): bp2004, start const, methods n124; resumable
+cd ~/fmfwi && export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=~/envs/fwi/bin/python
+mkdir -p runs/logs runs_salt
+rc=0
+$PY -m fmfwi.invert --model bp2004_const --loss seislm --freq_cont --layers 4,5,6 --s2_hybrid_ramp 50 --snap_every 10 --gather_shots 0.25,0.5,0.75 --out runs_salt/bp2004_const_n124 > runs/logs/bp2004_const_n124.log 2>&1 &
+p1=$!
+wait $p1 || rc=1
+exit $rc
